@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title>
+<link rel="icon" href="<%= site.logo %>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/builder.css">
+</head>
+<body>
+<section class="full"><% if (invite) { %>
+  <div class="side"><img src="<%= site.logo %>" alt=""><h1><%= invite.treeName %> is waiting for you</h1><p><%= invite.inviter %> invited you to the family tree. Only invited family members can see it.</p></div>
+  <div class="main"><div class="stackv"><h2>Is this you?</h2>
+    <div class="pick"><span class="av <%= invite.gender %>" style="--s:84px;--t:36px"><%= (invite.memberName || '?')[0].toUpperCase() %></span><div><b style="font-size:20px"><%= invite.memberName || 'Name not added' %></b><br>Added by <%= invite.inviter %></div></div>
+    <% if (user) { %><p class="note">You are signed in as <%= user.email || user.phone %>.</p><p class="err" role="alert"></p>
+    <button class="b go" type="button" id="accept" data-token="<%= token %>">Yes, this is my profile</button>
+    <a class="b" href="/families">No, this is not me</a>
+    <% } else { %><a class="b go" href="/register?next=/join/<%= token %>">Yes, this is my profile</a>
+    <a class="b" href="/login?next=/join/<%= token %>">I already have an account</a>
+    <p class="note">Not you? Close this page. The invite stays open for the right person.</p><% } %>
+  </div></div>
+<% } else { %>
+  <div class="side"><img src="<%= site.logo %>" alt=""><h1>This invite is not open</h1><p>It may have expired, been cancelled, or been used already.</p></div>
+  <div class="main"><div class="stackv"><h2>You need a new link</h2><p>Ask the family member who invited you to send the invite again.</p><a class="b go" href="/">Go to <%= site.name %></a></div></div>
+<% } %></section>
+<script src="/js/join.js"></script>
+</body>
+</html>

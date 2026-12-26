@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title>
+<link rel="icon" href="<%= site.logo %>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/builder.css">
+</head>
+<body>
+<section class="full" id="welcome">
+ <div class="side"><img src="<%= site.logo %>" alt=""><h1>Your family tree starts with you</h1><p>Add your name and photo. Then add your parents, partner and children, one tap at a time.</p></div>
+ <div class="main"><form class="stackv" id="start"><h2>Create your profile</h2>
+  <div class="pick"><span id="wface" class="av m" style="--s:84px;--t:36px" data-photo="<%= photo %>"></span><label class="b">Add photo<input type="file" id="wphoto" accept="image/*" hidden></label></div>
+  <label class="f">Your full name<input id="wname" autocomplete="name" maxlength="60" value="<%= user.name %>"></label>
+  <div class="f">You are<div class="chips"><label><input type="radio" name="wg" value="m" checked><span>Male</span></label><label><input type="radio" name="wg" value="f"><span>Female</span></label></div></div>
+  <p class="err" id="werr" role="alert"></p>
+  <button class="b go">Create my family tree</button><a class="b" href="/sample">Look at a sample family first</a>
+ </form></div>
+</section>
+<script src="/js/welcome.js"></script>
+</body>
+</html>

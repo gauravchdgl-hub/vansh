@@ -1,0 +1,12 @@
+<%- include('partials/top') %>
+<main><section class="band"><div class="w"><div class="box">
+<h1>Forgot password</h1>
+<% if (mailOn) { %><p>Enter your email. We send a link to set a new password.</p>
+<form data-api="/api/forgot" data-done="If this email has an account, the link is on its way. It works for one hour.">
+  <label class="f">Email<input id="email" name="email" type="email" autocomplete="email" required ></label>
+  <p class="err" role="alert"></p>
+  <button class="b go">Send the link</button>
+</form><% } else { %><p>Password emails are not switched on yet. Please contact the person who runs this website.</p><% } %>
+<p><a href="/login">Back to sign in</a></p>
+</div></div></section></main>
+<%- include('partials/bottom') %>

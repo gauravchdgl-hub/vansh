@@ -1,0 +1,6 @@
+<%- include('top') %>
+<h1>Payments</h1>
+<% if (rows.length) { %><%- include('payment-table', { rows }) %><% } else { %><p>No payments yet.</p><% } %>
+<p class="note">Refunds are made in the Razorpay dashboard. A full refund ends the plan here by itself.</p>
+<div class="row"><% if (page > 1) { %><a class="b" href="?<%= locals.q ? `q=${encodeURIComponent(q)}&` : '' %>page=<%= page - 1 %>">Newer</a><% } %><% if (more) { %><a class="b" href="?<%= locals.q ? `q=${encodeURIComponent(q)}&` : '' %>page=<%= page + 1 %>">Older</a><% } %></div>
+<%- include('bottom') %>

@@ -1,0 +1,15 @@
+<%- include('top') %>
+<h1><%= item ? 'Edit page' : 'New page' %></h1>
+<form class="box" data-api="/api/admin/pages<%= item ? `/${item.id}` : '' %>" data-method="<%= item ? 'PUT' : 'POST' %>">
+<div class="cols"><label class="f">Title<input name="title" maxlength="120" required value="<%= item?.title || '' %>"></label>
+<label class="f">Web address<input name="slug" maxlength="60" placeholder="privacy-policy" value="<%= item?.slug || '' %>"></label>
+<label class="f wide">Description in Google<input name="description" maxlength="200" value="<%= item?.description || '' %>"></label></div>
+<label class="f">Text of the page<textarea name="body" id="body" rows="16"><%= item?.body || '' %></textarea></label>
+<p class="note">Leave an empty line between paragraphs. Start a line with ## for a heading, or with - for a list. Write **word** for bold and [text](https://address) for a link.</p>
+<div class="row"><label class="b">Add picture<input type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="b" data-preview>Preview</button></div>
+<div id="preview" hidden></div>
+<div class="cols"><label class="f">Show the link in<select name="place"><% [['footer', 'Footer'], ['menu', 'Top menu and footer'], ['none', 'Nowhere, link only']].forEach(([v, l]) => { %><option value="<%= v %>"<%= item?.place === v ? ' selected' : '' %>><%= l %></option><% }) %></select></label>
+<label class="f">Place in the list<input name="position" type="number" value="<%= item?.position ?? 0 %>"></label></div>
+<label class="sw"><input type="checkbox" name="published"<%= item?.published ? ' checked' : '' %>>Published</label>
+<div class="row"><button class="b go">Save page</button><% if (item) { %><button type="button" class="b red" data-call="/api/admin/pages/<%= item.id %>" data-method="DELETE" data-go="/superadmin/pages" data-sure="Press again to delete">Delete page</button><% } %><a class="b" href="/superadmin/pages">Back to pages</a></div></form>
+<%- include('bottom') %>

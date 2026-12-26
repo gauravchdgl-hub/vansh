@@ -1,0 +1,17 @@
+<div class="cols">
+<label class="f">Name<input name="name" maxlength="60" required value="<%= p.name || '' %>"></label>
+<label class="f">Short line under the price<input name="about" maxlength="160" value="<%= p.about || '' %>"></label>
+<% if (p.slug !== 'free') { %><label class="f">Price in rupees<input name="price" type="number" min="1" step="0.01" required value="<%= p.pricePaise ? p.pricePaise / 100 : '' %>"></label>
+<label class="f">Runs for how many days<input name="days" type="number" min="1" max="3650" placeholder="Empty: paid once, for ever" value="<%= p.days || '' %>"></label><% } %>
+<label class="f">Members per tree<input name="memberLimit" type="number" min="1" placeholder="Empty: no limit" value="<%= p.memberLimit || '' %>"></label>
+<label class="f">Family trees<input name="treeLimit" type="number" min="1" placeholder="Empty: no limit" value="<%= p.treeLimit || '' %>"></label>
+<label class="sw"><input type="checkbox" name="invites"<%= p.invites ? ' checked' : '' %>>Private invites</label>
+<label class="sw"><input type="checkbox" name="noWatermark"<%= p.noWatermark ? ' checked' : '' %>>Poster without watermark</label>
+<label class="f wide">Points in the list, one on each line<textarea name="points" rows="5"><%= (p.points || []).join('\n') %></textarea></label>
+<label class="f">Text on the button<input name="button" maxlength="60" value="<%= p.button || '' %>"></label>
+<label class="sw"><input type="checkbox" name="allThemes"<%= p.allThemes ? ' checked' : '' %>>All poster themes</label>
+<label class="f">Place in the list<input name="position" type="number" value="<%= p.position ?? 10 %>"></label>
+<span></span>
+<label class="sw"><input type="checkbox" name="highlight"<%= p.highlight ? ' checked' : '' %>>Green card that stands out</label>
+<% if (p.slug !== 'free') { %><label class="sw"><input type="checkbox" name="active"<%= p.active === false ? '' : ' checked' %>>Show on the website</label><% } %>
+</div>

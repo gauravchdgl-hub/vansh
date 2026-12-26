@@ -1,0 +1,13 @@
+<%- include('partials/top') %>
+<main>
+ <section class="dark band" style="padding-block:clamp(36px,5vw,64px)"><div class="w s"><h1><%= t('how.01') %></h1><p><%= t('how.02') %></p></div></section>
+ <div class="w"><ol class="steps">
+  <li class="two"><div class="s"><h2><%= t('how.03') %></h2><p><%= t('how.04') %></p></div><div class="pic"><img class="phone" src="/img/s-profile.jpg?v=3" width="780" height="1400" loading="lazy" alt="Create your profile screen"></div></li>
+  <li class="two"><div class="s"><h2><%= t('how.05') %></h2><p><%= t('how.06') %></p><p><%= t('how.07') %></p></div><div class="pic"><img class="phone" src="/img/s-add.jpg?v=3" width="780" height="1400" loading="lazy" alt="Add member screen with relationship choices"></div></li>
+  <li class="two"><div class="s"><h2><%= t('how.08') %></h2><p><%= t('how.09') %></p></div><div class="pic"><img class="phone" src="/img/s-details.jpg?v=3" width="780" height="1400" loading="lazy" alt="Member details screen"></div></li>
+  <li class="two"><div class="s"><h2><%= t('how.10') %></h2><p><%= t('how.11') %></p></div><div class="pic"><img class="phone" src="/img/s-invite.jpg?v=3" width="780" height="1400" loading="lazy" alt="Invite screen"></div></li>
+  <li class="two"><div class="s"><h2><%= t('how.12') %></h2><p><%= t('how.13') %></p></div><div class="pic"><img src="/img/s-poster.jpg?v=3" loading="lazy" style="width:100%;box-shadow:0 14px 34px #24302a44" alt="Framed family poster of the sample family"></div></li>
+ </ol></div>
+ <section class="dark band"><div class="w"><h2><%= t('how.14') %></h2><div class="roles"><div><h3><%= t('how.15') %></h3><p><%= t('how.16') %></p></div><div><h3><%= t('how.17') %></h3><p><%= t('how.18') %></p></div><div><h3><%= t('how.19') %></h3><p><%= t('how.20') %></p></div></div><p style="margin-top:28px"><%= t('how.21') %></p><div class="row" style="margin-top:28px"><a class="b gold" href="<%= user ? "/families" : "/register" %>"><%= user ? "Open my tree" : "Create your family tree" %></a><a class="b line" href="/sample">Try a sample family</a></div></div></section>
+</main>
+<%- include('partials/bottom') %>

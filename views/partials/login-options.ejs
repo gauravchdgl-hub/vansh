@@ -1,0 +1,12 @@
+<% if (google || firebase) { %><div class="or"><span>or</span></div><% } %>
+<% if (google) { %><a class="b" href="/auth/google?next=<%= encodeURIComponent(next) %>">Continue with Google</a><% } %>
+<% if (firebase) { %><button class="b" type="button" id="phone-open">Continue with mobile number</button>
+<form id="phone-form" data-next="<%= next %>" hidden>
+  <label class="f">Mobile number with country code<input id="phone-number" type="tel" autocomplete="tel" placeholder="+91 98765 43210"></label>
+  <label class="f" id="phone-code-row" hidden>Code from the SMS<input id="phone-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+  <p class="err" role="alert"></p>
+  <button class="b go">Send code</button>
+  <div id="phone-check"></div>
+</form>
+<script type="application/json" id="firebase"><%- JSON.stringify(firebase).replace(/</g, '\\u003c') %></script>
+<script type="module" src="/js/phone.js"></script><% } %>

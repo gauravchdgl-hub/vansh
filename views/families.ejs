@@ -1,0 +1,24 @@
+<%- include('partials/top') %>
+<main><section class="band"><div class="w">
+  <div class="heading"><div class="s"><h1>My families</h1><p>Only people you invite can see a family tree.</p></div><% if (canAdd && !user.gender) { %><a class="b go" href="/welcome">+ New family tree</a><% } else if (canAdd) { %><button class="b go" type="button" data-open="new-tree">+ New family tree</button><% } else { %><a class="b go" href="/pricing">+ New family tree</a><% } %></div>
+  <div class="fams"><% list.forEach((tree) => { %>
+    <article class="fam">
+      <div><h2><%= tree.name %></h2><p class="note"><%= tree.members %> member<%= tree.members === 1 ? '' : 's' %> • <%= { admin: 'Admin', editor: 'Editor', viewer: 'Viewer' }[tree.role] %></p></div>
+      <div class="who" aria-hidden="true"><% [...(tree.letters || '')].forEach((letter) => { %><i><%= letter.toUpperCase() %></i><% }) %></div>
+      <div class="row"><a class="b go" href="/trees/<%= tree.id %>">Open tree</a><% if (tree.role === 'admin') { %><button class="b" type="button" data-open="rename-tree" data-tree="<%= tree.id %>" data-name="<%= tree.name %>">Rename</button><% } %></div>
+    </article><% }) %>
+  </div>
+</div></section></main>
+<dialog id="new-tree"><form data-api="/api/trees" data-tree-next>
+  <h2>New family tree</h2>
+  <label class="f">Name of the tree<input name="name" maxlength="80" required placeholder="Maternal side"></label>
+  <p class="err" role="alert"></p>
+  <button class="b go">Create tree</button><button class="b" type="button" data-close>Cancel</button>
+</form></dialog>
+<dialog id="rename-tree"><form data-api="" data-method="PATCH" data-next="/families">
+  <h2>Rename the tree</h2>
+  <label class="f">Name of the tree<input name="name" maxlength="80" required></label>
+  <p class="err" role="alert"></p>
+  <button class="b go">Save</button><button class="b" type="button" data-close>Cancel</button>
+</form></dialog>
+<%- include('partials/bottom') %>

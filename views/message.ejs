@@ -1,0 +1,7 @@
+<%- include('partials/top') %>
+<main><section class="band"><div class="w"><div class="box">
+<h1><%= title %></h1>
+<p><%= text %></p>
+<a class="b go" href="<%= user ? '/families' : '/' %>"><%= user ? 'My families' : 'Go to the home page' %></a>
+</div></div></section></main>
+<%- include('partials/bottom') %>

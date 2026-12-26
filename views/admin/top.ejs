@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= title %> | Super Admin</title>
+<link rel="icon" href="<%= site.logo %>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<aside>
+  <a class="logo" href="/"><img src="<%= site.logo %>" alt=""><%= site.name %></a>
+  <nav aria-label="Admin"><% [['home', '/superadmin', 'Dashboard'], ['users', '/superadmin/users', 'Users'], ['payments', '/superadmin/payments', 'Payments'], ['plans', '/superadmin/plans', 'Plans'], ['pages', '/superadmin/pages', 'Pages'], ['questions', '/superadmin/questions', 'Questions'], ['logins', '/superadmin/logins', 'Super admin logins']].forEach(([key, href, label]) => { %>
+    <a href="<%= href %>"<% if (tab === key) { %> aria-current="page"<% } %>><%= label %></a><% }) %>
+    <b>Settings</b><% Object.entries(groups).forEach(([key, group]) => { %>
+    <a href="/superadmin/settings/<%= key %>"<% if (tab === `settings-${key}`) { %> aria-current="page"<% } %>><%= group.title %></a><% }) %>
+  </nav>
+</aside>
+<main>
+<div class="me"><span>Super Admin: <b><%= admin.email %></b></span><button type="button" class="b" data-call="/api/admin/logout" data-go="/superadmin/login">Sign out</button></div>

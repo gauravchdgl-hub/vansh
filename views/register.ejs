@@ -1,0 +1,16 @@
+<%- include('partials/top') %>
+<main><section class="band"><div class="w"><div class="box">
+<h1>Create your account</h1>
+<% if (signup) { %><p>Next you add your photo, and your tree opens with you in the centre.</p>
+<form data-api="/api/register" data-next="<%= next %>">
+  <label class="f">Your full name<input id="name" name="name" type="text" autocomplete="name" required maxlength="60"></label>
+  <label class="f">Email<input id="email" name="email" type="email" autocomplete="email" required maxlength="190"></label>
+  <label class="f">Password, at least 8 characters<input id="password" name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+  <p class="err" role="alert"></p>
+  <button class="b go">Continue</button>
+</form>
+<%- include('partials/login-options', { next, google, firebase }) %>
+<% } else { %><p>New accounts are closed right now.</p><% } %>
+<p>Already have an account? <a href="/login<%= next === '/families' ? '' : `?next=${encodeURIComponent(next)}` %>">Sign in</a></p>
+</div></div></section></main>
+<%- include('partials/bottom') %>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= title %></title>
+<% if (locals.description) { %><meta name="description" content="<%= description %>">
+<% } %>
+<link rel="icon" href="<%= site.logo %>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header id="top"><div class="w">
+  <a class="logo" href="/"><img src="<%= site.logo %>" alt=""><%= site.name %></a>
+  <nav aria-label="Main"><% [['home', '/', 'Home'], ['how', '/how-it-works', 'How it works'], ['pricing', '/pricing', 'Pricing'], ['help', '/help', 'Help'], ...links.filter((link) => link.place === 'menu').map((link) => [link.slug, `/${link.slug}`, link.title])].forEach(([key, href, label]) => { %><a href="<%= href %>"<% if (page === key) { %> aria-current="page"<% } %>><%= label %></a><% }) %><% if (user) { %><button type="button" data-logout>Sign out</button><% } else { %><a href="/login"<% if (page === 'login') { %> aria-current="page"<% } %>>Sign in</a><% } %></nav>
+  <a class="b gold" href="<%= user ? '/families' : '/register' %>"><%= user ? 'Open my tree' : 'Start free' %></a>
+</div></header>

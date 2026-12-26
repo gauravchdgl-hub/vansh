@@ -1,0 +1,14 @@
+<%- include('partials/top') %>
+<main><section class="band"><div class="w"><div class="box">
+<h2>Confirm your plan</h2>
+<div class="sum"><span><%= plan.name %></span><b><%= plan.price %><%= plan.per %></b></div>
+<% if (open) { %><p>After payment your tree opens with this plan switched on.</p>
+<p class="err" role="alert"></p>
+<button class="b go" type="button" id="pay" data-plan="<%= plan.slug %>">Pay <%= plan.price %></button>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script src="/js/pay.js" defer></script>
+<% } else { %><p>Online payment is not open yet. You can start with the Free plan now. Everything you add stays when you upgrade.</p>
+<a class="b go" href="<%= user ? '/families' : '/register' %>"><%= user ? 'Open my tree' : 'Start free' %></a><% } %>
+<a class="b" href="/pricing">Change plan</a>
+</div></div></section></main>
+<%- include('partials/bottom') %>

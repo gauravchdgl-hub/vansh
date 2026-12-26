@@ -1,0 +1,5 @@
+<footer><div class="w"><b><%= site.name %></b><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/help">Help</a><% links.forEach((link) => { %><a href="/<%= link.slug %>"><%= link.title %></a><% }) %><% if (site.email || site.phone || site.address || site.footer) { %>
+  <p class="contact"><% if (site.email) { %><a href="mailto:<%= site.email %>"><%= site.email %></a><% } %><% if (site.phone) { %><a href="tel:<%= site.phone.replace(/[^+\d]/g, '') %>"><%= site.phone %></a><% } %><% if (site.address) { %><span><%= site.address %></span><% } %><% if (site.footer) { %><span><%= site.footer %></span><% } %></p><% } %></div></footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

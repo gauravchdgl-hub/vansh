@@ -1,0 +1,5 @@
+<%- include('top') %>
+<h1>Questions on the Help page</h1>
+<% const next = (list.at(-1)?.position || 0) + 1; list.forEach((item) => { %><details class="box"><summary><b><%= item.question %></b></summary><form data-api="/api/admin/questions/<%= item.id %>" data-method="PUT"><%- include('question-form', { item, next }) %><div class="row"><button class="b go">Save</button><button type="button" class="b red" data-call="/api/admin/questions/<%= item.id %>" data-method="DELETE" data-sure="Press again to delete">Delete</button></div></form></details><% }) %>
+<section class="box"><h2>Add a question</h2><form data-api="/api/admin/questions" style="display:grid;gap:16px"><%- include('question-form', { item: {}, next }) %><div><button class="b go">Add question</button></div></form></section>
+<%- include('bottom') %>

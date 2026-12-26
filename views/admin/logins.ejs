@@ -1,0 +1,13 @@
+<%- include('top') %>
+<h1>Super admin logins</h1>
+<p class="note">These logins open this dashboard only. They cannot see or build family trees. For a family tree, use a normal account on the website.</p>
+<table><tbody><% list.forEach((a) => { %><tr><td><b><%= a.email %></b><% if (a.id === admin.id) { %> <span class="tag ok">You</span><% } %></td><td><%= a.lastLogin ? `Last sign-in ${date(a.lastLogin)}` : 'Not signed in yet' %></td><td><% if (a.id !== admin.id) { %><button type="button" class="b red" data-call="/api/admin/admins/<%= a.id %>" data-method="DELETE" data-sure="Press again to remove">Remove</button><% } %></td></tr><% }) %></tbody></table>
+<section class="box"><h2>Change your password</h2><form data-api="/api/admin/password" data-method="PUT" class="cols">
+<label class="f">Current password<input type="password" name="current" autocomplete="current-password" required></label>
+<label class="f">New password, at least 10 characters<input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+<div><button class="b go">Change password</button></div></form></section>
+<section class="box"><h2>Add a super admin</h2><p class="note">This person can change everything here, including payments.</p><form data-api="/api/admin/admins" class="cols">
+<label class="f">Email<input type="email" name="email" autocomplete="off" required></label>
+<label class="f">Password, at least 10 characters<input type="password" name="password" autocomplete="new-password" minlength="10" required></label>
+<div><button class="b go">Add super admin</button></div></form></section>
+<%- include('bottom') %>

@@ -1,0 +1,7 @@
+<%- include('top') %>
+<div class="head"><h1><%= fixed.name %></h1><a class="b" href="<%= fixed.url %>" target="_blank">Open page</a></div>
+<p class="note">Empty a field and save to bring back the original text.</p>
+<form class="box" data-api="/api/admin/texts/<%= key %>" data-method="PUT"><% fixed.fields.forEach((f) => { const now = t(f.key); %>
+<label class="f"><%= f.label %><% if (f.text.length > 70) { %><textarea name="<%= f.key %>" rows="3" maxlength="600"><%= now %></textarea><% } else { %><input name="<%= f.key %>" maxlength="600" value="<%= now %>"><% } %></label><% }) %>
+<div><button class="b go">Save texts</button></div></form>
+<%- include('bottom') %>

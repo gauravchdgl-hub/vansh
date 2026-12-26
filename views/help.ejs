@@ -1,0 +1,4 @@
+<%- include('partials/top') %>
+<main class="faq"><section class="band"><div class="w hg"><div class="s" style="align-content:start"><h1><%= t('help.01') %></h1><p><%= t('help.02') %></p><a class="b go" href="/sample">Try a sample family</a></div><div><% questions.forEach(({ question, answer }, i) => { %>
+      <details<%= i ? '' : ' open' %>><summary><%= question %></summary><p><%= answer %></p></details><% }) %></div></div></section></main>
+<%- include('partials/bottom') %>

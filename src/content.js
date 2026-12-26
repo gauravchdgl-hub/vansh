@@ -1,0 +1,112 @@
+/** The original texts of the website pages. The admin panel can replace each one. */
+const PAGES = {
+  home: {
+    name: 'Home',
+    url: '/',
+    fields: [
+      { key: 'home.title', label: 'Title in the browser and in Google', text: 'Vansh family tree builder' },
+      {
+        key: 'home.description',
+        label: 'Description in Google',
+        text: 'Build your family tree, share it privately with relatives and make a framed poster.',
+      },
+      { key: 'home.01', label: 'Main heading', text: 'Your family’s story, on one tree' },
+      { key: 'home.02', label: 'Text', text: 'Add parents, partners and children. Share it privately with relatives, or print it for the wall.' },
+      { key: 'home.03', label: 'Text', text: 'Free for your first 10 members.' },
+      { key: 'home.04', label: 'Heading', text: 'Simple enough for everyone at home' },
+      {
+        key: 'home.05',
+        label: 'Text',
+        text: 'You start in the middle. Tap + on anyone to add a relative, and Vansh draws the lines and keeps the generations in order.',
+      },
+      { key: 'home.06', label: 'Small heading', text: 'Relations worked out for you' },
+      { key: 'home.07', label: 'Text', text: 'Say who is whose parent or partner. Uncles, cousins and in-laws get the right name by themselves.' },
+      { key: 'home.08', label: 'Small heading', text: 'Built for the phone' },
+      { key: 'home.09', label: 'Text', text: 'Big + buttons, pinch to zoom, and drag and drop that works with a finger.' },
+      { key: 'home.10', label: 'Small heading', text: 'Private by choice' },
+      { key: 'home.11', label: 'Text', text: 'Each person decides who can see their phone, email and address.' },
+      { key: 'home.12', label: 'Heading', text: 'Let relatives fill in their own story' },
+      {
+        key: 'home.13',
+        label: 'Text',
+        text: 'Invite a member by WhatsApp or email. They open the link, confirm “this is me”, and take over their own profile: photo, contacts and social links.',
+      },
+      { key: 'home.14', label: 'Text', text: 'You choose whether they can only view the tree, or edit it too.' },
+      { key: 'home.15', label: 'Heading', text: 'Start with your own name' },
+      { key: 'home.16', label: 'Text', text: 'Your parents, partner and children are a few taps away.' },
+    ],
+  },
+  how: {
+    name: 'How it works',
+    url: '/how-it-works',
+    fields: [
+      { key: 'how.title', label: 'Title in the browser and in Google', text: 'How Vansh works' },
+      { key: 'how.description', label: 'Description in Google', text: 'Create your profile, add your family, invite relatives and make the poster.' },
+      { key: 'how.01', label: 'Main heading', text: 'From your name to a full tree' },
+      { key: 'how.02', label: 'Text', text: 'Five steps. Do the first two today and let the family help with the rest.' },
+      { key: 'how.03', label: 'Heading', text: 'Create your profile' },
+      { key: 'how.04', label: 'Text', text: 'Add your name, a photo and whether you are male or female. The tree opens with you in the centre.' },
+      { key: 'how.05', label: 'Heading', text: 'Add your family' },
+      {
+        key: 'how.06',
+        label: 'Text',
+        text: 'Tap + under any member and choose Father, Wife, Son, Uncle and so on. On a computer you can also drag a person onto the tree.',
+      },
+      { key: 'how.07', label: 'Text', text: 'Don’t remember a name? Leave it empty and add it later.' },
+      { key: 'how.08', label: 'Heading', text: 'Fill in the details' },
+      {
+        key: 'how.09',
+        label: 'Text',
+        text: 'Photo, phone, email, address, Facebook, Instagram and LinkedIn. Every profile has its own privacy choice.',
+      },
+      { key: 'how.10', label: 'Heading', text: 'Invite relatives' },
+      {
+        key: 'how.11',
+        label: 'Text',
+        text: 'Send a private link by WhatsApp or email. When they join, their place in the tree becomes their own profile.',
+      },
+      { key: 'how.12', label: 'Heading', text: 'Make the poster' },
+      {
+        key: 'how.13',
+        label: 'Text',
+        text: 'Choose A4 or A3, landscape or portrait. The tree is set in a brass frame with your family name on top.',
+      },
+      { key: 'how.14', label: 'Heading', text: 'You decide who can do what' },
+      { key: 'how.15', label: 'Small heading', text: 'Viewer' },
+      { key: 'how.16', label: 'Text', text: 'Sees the tree and edits their own profile.' },
+      { key: 'how.17', label: 'Small heading', text: 'Editor' },
+      { key: 'how.18', label: 'Text', text: 'Also adds and changes members.' },
+      { key: 'how.19', label: 'Small heading', text: 'Admin' },
+      { key: 'how.20', label: 'Text', text: 'Also invites people and chooses their access.' },
+      { key: 'how.21', label: 'Text', text: 'Children and elders can stay on the tree without any login.' },
+    ],
+  },
+  pricing: {
+    name: 'Pricing',
+    url: '/pricing',
+    fields: [
+      { key: 'pricing.title', label: 'Title in the browser and in Google', text: 'Vansh plans' },
+      {
+        key: 'pricing.description',
+        label: 'Description in Google',
+        text: 'Start free with ten members. Upgrade for a bigger family or a clean poster.',
+      },
+      { key: 'pricing.01', label: 'Main heading', text: 'Pick a plan for your family' },
+      { key: 'pricing.02', label: 'Text', text: 'Start free. Upgrade when the family grows or when you want a clean print for the wall.' },
+      { key: 'pricing.03', label: 'Heading', text: 'Compare the plans' },
+      { key: 'pricing.04', label: 'Text', text: 'Poster pack is an add-on. It removes the watermark and leaves your member limit as it is.' },
+    ],
+  },
+  help: {
+    name: 'Help',
+    url: '/help',
+    fields: [
+      { key: 'help.title', label: 'Title in the browser and in Google', text: 'Vansh help' },
+      { key: 'help.description', label: 'Description in Google', text: 'Answers about privacy, invites, plans and posters.' },
+      { key: 'help.01', label: 'Main heading', text: 'Help' },
+      { key: 'help.02', label: 'Text', text: 'Short answers to what families ask first.' },
+    ],
+  },
+};
+
+module.exports = { PAGES };

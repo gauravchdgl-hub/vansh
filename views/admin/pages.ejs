@@ -1,0 +1,8 @@
+<%- include('top') %>
+<div class="head"><h1>Pages</h1><a class="b go" href="/superadmin/pages/new">+ New page</a></div>
+<h2>Main pages</h2>
+<table><tbody><% Object.entries(fixed).forEach(([key, p]) => { %><tr><td><b><%= p.name %></b><br><span class="note"><%= p.url %></span></td><td><div class="row"><a class="b" href="/superadmin/pages/text/<%= key %>">Change texts</a><a class="b" href="<%= p.url %>" target="_blank">Open</a></div></td></tr><% }) %></tbody></table>
+<p class="note">Plans and prices are under Plans. The questions of the Help page are under Questions.</p>
+<h2>Your own pages</h2>
+<% if (list.length) { %><table><tbody><% list.forEach((p) => { %><tr><td><b><%= p.title %></b><br><span class="note">/<%= p.slug %></span></td><td><span class="tag <%= p.published ? 'ok' : '' %>"><%= p.published ? 'Published' : 'Draft' %></span></td><td><div class="row"><a class="b" href="/superadmin/pages/<%= p.id %>">Edit</a><% if (p.published) { %><a class="b" href="/<%= p.slug %>" target="_blank">Open</a><% } %></div></td></tr><% }) %></tbody></table><% } else { %><p>No pages yet. Add a contact page, terms, a privacy policy and a refund policy before you take payments.</p><% } %>
+<%- include('bottom') %>

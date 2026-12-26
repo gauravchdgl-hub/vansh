@@ -1,0 +1,17 @@
+<%- include('top') %>
+<h1>Users</h1>
+<form class="row" method="get"><label class="f" style="flex:1 1 240px">Search by name, email or mobile<input name="q" id="q" value="<%= q %>"></label><button class="b go" style="align-self:end">Search</button></form>
+<p class="note">You see accounts only. What families write in their trees stays private.</p>
+<% if (!rows.length) { %><p>No account found.</p><% } %>
+<% rows.forEach((u) => { const contact = u.email || u.phone; %>
+<details class="box"><summary><span><b><%= u.name || 'Name not added' %></b><br><span class="note"><%= contact %></span></span><span class="tag <%= u.plan ? 'ok' : '' %>"><%= u.plan || 'Free' %></span><% if (u.blockedAt) { %><span class="tag bad">Blocked</span><% } %></summary>
+  <form data-api="/api/admin/users/<%= u.id %>">
+    <p>Joined <%= date(u.createdAt) %>. <%= u.trees %> family tree<%= u.trees === 1 ? '' : 's' %>.<% if (u.planEnds) { %> Plan runs until <%= date(u.planEnds) %>.<% } %></p>
+    <input type="hidden" name="action" value="plan">
+    <div class="row"><label class="f" style="flex:0 1 260px">Give a plan without payment<select name="plan"><% plans.forEach((p) => { %><option value="<%= p.id %>"><%= p.name %></option><% }) %></select></label><button class="b go" style="align-self:end">Give plan</button></div>
+    <div class="row"><% const act = (action, label, sure, red) => { %><button type="button" class="b <%= red ? 'red' : '' %>" data-call="/api/admin/users/<%= u.id %>" data-body='{"action":"<%= action %>"}'<% if (sure) { %> data-sure="<%= sure %>"<% } %>><%= label %></button><% }; %>
+      <% if (u.plan) act('end', 'End all plans', 'Press again to end the plans', true); %>
+      <% u.blockedAt ? act('unblock', 'Unblock') : act('block', 'Block account', 'Press again to block', true); %></div>
+  </form></details><% }) %>
+<div class="row"><% if (page > 1) { %><a class="b" href="?<%= locals.q ? `q=${encodeURIComponent(q)}&` : '' %>page=<%= page - 1 %>">Newer</a><% } %><% if (more) { %><a class="b" href="?<%= locals.q ? `q=${encodeURIComponent(q)}&` : '' %>page=<%= page + 1 %>">Older</a><% } %></div>
+<%- include('bottom') %>

@@ -1,0 +1,3 @@
+<label class="f">Question<input name="question" maxlength="200" required value="<%= item.question || '' %>"></label>
+<label class="f">Answer<textarea name="answer" rows="3" maxlength="2000" required><%= item.answer || '' %></textarea></label>
+<label class="f" style="max-width:180px">Place in the list<input name="position" type="number" value="<%= item.position ?? next %>"></label>

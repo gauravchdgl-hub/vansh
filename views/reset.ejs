@@ -1,0 +1,12 @@
+<%- include('partials/top') %>
+<main><section class="band"><div class="w"><div class="box">
+<h1>Set a new password</h1>
+<% if (token) { %><form data-api="/api/reset" data-next="/families">
+  <input type="hidden" name="token" value="<%= token %>">
+  <label class="f">New password, at least 8 characters<input id="password" name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+  <p class="err" role="alert"></p>
+  <button class="b go">Save and sign in</button>
+</form><% } else { %><p>This link has expired or was already used.</p>
+<a class="b go" href="/forgot">Get a new link</a><% } %>
+</div></div></section></main>
+<%- include('partials/bottom') %>

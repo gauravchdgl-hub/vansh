@@ -1,0 +1,29 @@
+<%- include('top') %>
+<h1>Super Admin dashboard</h1>
+<div class="stats">
+  <div><b><%= totals.users %></b>accounts, <%= totals.newUsers %> new this week</div>
+  <div><b><%= totals.trees %></b>family trees</div>
+  <div><b><%= totals.members %></b>members on all trees</div>
+  <div><b><%= totals.paying %></b>accounts with a paid plan</div>
+  <div><b><%= money(Number(totals.income)) %></b>received in the last 30 days</div>
+</div>
+<h2>All settings</h2>
+<div class="tiles"><% [
+  ['settings/general', 'Website', 'Name, logo, contact details, new accounts'],
+  ['pages', 'Pages', 'Texts of every page, and new pages'],
+  ['plans', 'Plans', 'Prices, limits and new plans'],
+  ['settings/payment', 'Payments', 'Razorpay keys and webhook', ready.payment],
+  ['settings/google', 'Google login', 'Client ID and secret', ready.google],
+  ['settings/firebase', 'Mobile login', 'Firebase values for SMS codes', ready.firebase],
+  ['settings/email', 'Email', 'SMTP server and test email', ready.email],
+  ['questions', 'Questions', 'Questions and answers on the Help page'],
+  ['users', 'Users', 'Accounts, plans and blocking'],
+  ['logins', 'Super admin logins', 'Your password, and other super admins'],
+].forEach(([link, name, about, on]) => { %>
+  <a href="/superadmin/<%= link %>"><b><%= name %></b><% if (on !== undefined) { %><span class="tag <%= on ? 'ok' : '' %>"><%= on ? 'On' : 'Off' %></span><% } %><span class="note"><%= about %></span></a><% }) %>
+</div>
+<h2>Latest payments</h2>
+<% if (recent.length) { %><%- include('payment-table', { rows: recent }) %><% } else { %><p>No payments yet.</p><% } %>
+<h2>Latest changes</h2>
+<% if (log.length) { %><table><tbody><% log.forEach((l) => { %><tr><td><%= l.action %></td><td><%= l.email %></td><td><%= date(l.at) %></td></tr><% }) %></tbody></table><% } else { %><p>No changes yet.</p><% } %>
+<%- include('bottom') %>

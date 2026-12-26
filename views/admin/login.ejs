@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Super Admin sign in</title>
+<link rel="icon" href="<%= site.logo %>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="door">
+<form class="box" data-api="/api/admin/login">
+  <img src="<%= site.logo %>" alt="">
+  <h1>Super Admin</h1>
+  <label class="f">Email<input type="email" name="email" id="email" autocomplete="username" required></label>
+  <label class="f">Password<input type="password" name="password" id="password" autocomplete="current-password" required></label>
+  <button class="b go">Sign in</button>
+  <p class="note">Here to build a family tree? <a href="/login">Use the family login</a>.</p>
+</form>
+<div id="toast" role="alert" hidden></div>
+<script src="/js/admin.js"></script>
+</body>
+</html>

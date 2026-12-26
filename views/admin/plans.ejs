@@ -1,0 +1,8 @@
+<%- include('top') %>
+<h1>Plans</h1>
+<p class="note">A new price counts for new payments only. People who already paid keep their time. New limits count for everyone on the plan at once. A paid plan never lowers what the free plan gives.</p>
+<% plans.forEach((p) => { %><details class="box"><summary><h2><%= p.name %></h2><span><%= p.price %><%= p.per %></span><% if (!p.active) { %><span class="tag">Hidden</span><% } %></summary>
+<form data-api="/api/admin/plans/<%= p.id %>" data-method="PUT"><%- include('plan-form', { p }) %>
+<div class="row"><button class="b go">Save plan</button><% if (p.slug !== 'free') { %><button type="button" class="b red" data-call="/api/admin/plans/<%= p.id %>" data-method="DELETE" data-sure="Press again to delete">Delete</button><% } %></div></form></details><% }) %>
+<section class="box"><h2>Add a plan</h2><form data-api="/api/admin/plans" style="display:grid;gap:16px"><%- include('plan-form', { p: {} }) %><div><button class="b go">Add plan</button></div></form></section>
+<%- include('bottom') %>

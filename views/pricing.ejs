@@ -1,0 +1,14 @@
+<%- include('partials/top') %>
+<main>
+ <section class="band"><div class="w"><div class="s"><h1><%= t('pricing.01') %></h1><p><%= t('pricing.02') %></p></div><div class="plans"><% plans.forEach((plan) => { const active = mine && (plan.pricePaise ? mine.slugs.includes(plan.slug) : !mine.slugs.length); %>
+      <div class="plan <%= plan.highlight ? 'top' : '' %>">
+        <h2><%= plan.name %></h2>
+        <div class="pr"><%= plan.price %><small><%= plan.per %></small></div>
+        <p><%= plan.about %></p>
+        <ul><% plan.points.forEach((point) => { %><li><%= point %></li><% }) %></ul>
+        <a class="b <%= plan.highlight ? 'gold' : '' %>" href="<%= active ? '/families' : `/start/${plan.slug}` %>"><%= active ? 'Your plan: open my tree' : plan.button %></a>
+      </div><% }) %></div></div></section>
+ <section class="sand band"><div class="w"><h2><%= t('pricing.03') %></h2><div class="scroll"><table><thead><tr><th scope="col">What you get</th><% plans.forEach((plan) => { %><th scope="col"><%= plan.name %></th><% }) %></tr></thead><tbody><% comparison.forEach(([label, ...cells]) => { %>
+      <tr><th scope="row"><%= label %></th><% cells.forEach((cell) => { %><td><%= cell %></td><% }) %></tr><% }) %></tbody></table></div><p class="note" style="margin-top:18px"><%= t('pricing.04') %></p></div></section>
+</main>
+<%- include('partials/bottom') %>

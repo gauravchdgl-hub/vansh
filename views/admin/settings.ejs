@@ -1,0 +1,12 @@
+<%- include('top') %>
+<h1><%= form.title %></h1>
+<p><%= form.about %></p>
+<% if (form.copy) { %><label class="f"><%= form.copy.label %><input readonly value="<%= form.copy.value %>"></label><% } %>
+<form class="box" data-api="/api/admin/settings/<%= form.key %>" data-method="PUT" autocomplete="off"><% form.fields.forEach((f, i) => { const id = `field-${i}`; %>
+<% if (f.type === 'switch') { %><label class="sw"><input type="checkbox" name="<%= f.name %>"<%= f.value ? ' checked' : '' %>><%= f.label %></label>
+<% } else if (f.type === 'image') { %><div class="f"><%= f.label %><img class="pic" id="<%= id %>-img" src="<%= f.value %>" alt=""><input type="hidden" name="<%= f.name %>" id="<%= id %>"><div class="row"><label class="b">Change picture<input type="file" accept="image/jpeg,image/png,image/webp" data-into="<%= id %>" hidden></label><% if (f.saved) { %><button type="button" class="b" data-call="/api/admin/settings/field/<%= f.name %>" data-method="DELETE">Use the original</button><% } %></div></div>
+<% } else if (f.type === 'area') { %><label class="f"><%= f.label %><textarea name="<%= f.name %>" rows="3"><%= f.value %></textarea></label>
+<% } else if (f.secret) { %><div class="f"><label class="f"><%= f.label %><input type="password" name="<%= f.name %>" autocomplete="new-password" placeholder="<%= f.saved ? 'Saved. Type here only to replace it.' : '' %>"></label><% if (f.saved) { %><div><button type="button" class="b red" data-call="/api/admin/settings/field/<%= f.name %>" data-method="DELETE" data-sure="Press again to remove">Remove saved value</button></div><% } %></div>
+<% } else { %><label class="f"><%= f.label %><input type="<%= f.type %>" name="<%= f.name %>" value="<%= f.value %>"<%= f.required ? ' required' : '' %>></label><% } %><% }) %>
+<div class="row"><button class="b go">Save</button><% if (form.test) { %><button type="button" class="b" data-call="/api/admin/mail-test" data-stay>Send me a test email</button><% } %></div></form>
+<%- include('bottom') %>

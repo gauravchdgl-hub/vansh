@@ -1,0 +1,9 @@
+<%- include('partials/top') %>
+<main>
+ <section class="dark" id="hero"><div class="w two"><div class="s"><h1><%= t('home.01') %></h1><p><%= t('home.02') %></p><div class="row"><a class="b gold" href="<%= user ? "/families" : "/register" %>"><%= user ? "Open my tree" : "Create your family tree" %></a><a class="b line" href="/sample">Try a sample family</a></div><p class="note" style="font-size:16px"><%= t('home.03') %></p></div><div class="frame"><img src="<%= site.poster %>" alt="Framed family tree with several generations"></div></div></section>
+ <section class="band"><div class="w"><div class="s"><h2><%= t('home.04') %></h2><p><%= t('home.05') %></p></div><img class="shot" id="wide" src="/img/s-tree.jpg" width="2360" height="1440" alt="The tree builder showing a sample family of twelve members">
+ <div class="feat"><div><h3><%= t('home.06') %></h3><p><%= t('home.07') %></p></div><div><h3><%= t('home.08') %></h3><p><%= t('home.09') %></p></div><div><h3><%= t('home.10') %></h3><p><%= t('home.11') %></p></div></div></div></section>
+ <section class="sand band"><div class="w two"><img class="phone" src="/img/s-invite.jpg?v=3" width="780" height="1400" loading="lazy" alt="Invite screen with WhatsApp and email choices"><div class="s"><h2><%= t('home.12') %></h2><p><%= t('home.13') %></p><p><%= t('home.14') %></p><a class="b" href="/how-it-works">See how it works</a></div></div></section>
+ <section class="dark band"><div class="w s" style="justify-items:center;text-align:center"><h2><%= t('home.15') %></h2><p><%= t('home.16') %></p><a class="b gold" href="<%= user ? "/families" : "/register" %>"><%= user ? "Open my tree" : "Create your family tree" %></a></div></section>
+</main>
+<%- include('partials/bottom') %>
