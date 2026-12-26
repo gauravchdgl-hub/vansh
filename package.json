@@ -1,14 +1,6 @@
 {
   "name": "vansh",
   "version": "0.6.2",
-  "type": "module",
-  "scripts": {
-    "build": "node --check server.js"
-  }
-},
-{
-  "name": "vansh",
-  "version": "0.6.2",
   "private": true,
   "description": "Vansh family tree builder",
   "main": "server.js",
